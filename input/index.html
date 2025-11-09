@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input</title>
+    <style>
+        body {
+            background-color: #ffeef6;
+            font-family: 'Poppins', sans-serif;
+            color: #5e3b4a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 40px;
+        }
+
+        h2 {
+            color: #ff4f8b;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px #ffd6e8;
+        }
+
+        form {
+            background-color: #fff0f6;
+            border: 2px solid #ff9ec7;
+            border-radius: 20px;
+            padding: 25px 40px;
+            box-shadow: 0px 4px 10px rgba(255, 155, 196, 0.3);
+            width: 320px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #d14991;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 5px;
+            border: 1px solid #f6a5c0;
+            border-radius: 8px;
+            background-color: #fff;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ff66a1;
+            box-shadow: 0 0 5px #ffb6d1;
+        }
+
+        input[type="submit"] {
+            background-color: #ff82b0;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            margin-top: 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #ff4f8b;
+            transform: scale(1.05);
+        }
+
+        #informasi {
+            margin-top: 15px;
+            color: #d32f7b;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Form Input</h2>
+
+    <form action="input.php" onsubmit="return validateForm()" method="post">
+        <label for="kecamatan">Kecamatan:</label>
+        <input type="text" id="kec" name="kecamatan" value="">
+
+        <label for="longitude">Longitude:</label>
+        <input type="text" id="long" name="longitude" value="">
+
+        <label for="latitude">Latitude:</label>
+        <input type="text" id="lat" name="latitude" value="">
+
+        <label for="luas">Luas:</label>
+        <input type="text" id="luas" name="luas" value="">
+
+        <label for="jumlah_penduduk">Jumlah Penduduk:</label>
+        <input type="text" id="jml_ppdk" name="jumlah_penduduk" value="">
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <p id="informasi"></p>
+
+    <script>
+        function validateForm() {
+            let luas = document.getElementById("luas").value;
+            let text = "";
+            if (isNaN(luas) || luas < 1) {
+                text = "Data luas harus angka dan tidak boleh bernilai negatif";
+                event.preventDefault();
+            }
+            document.getElementById("informasi").innerHTML = text;
+        }
+    </script>
+</body>
+
+</html>
